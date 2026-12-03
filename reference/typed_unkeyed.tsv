@@ -3,7 +3,6 @@
 # falls: give a figure a key (or stop printing it) and delete its row. listed=yes: the read map names it, and
 # U19 owes its key; listed=no: U22 works it down. Generated from the 2026-11-15 manifest pass.
 file_line	printed	exact_value	meaning	source	kind	listed
-README.md:65	50 SKUs	50	SKU count, all-time	prose only; canon universe.skus_total	prose-only	no
 README.md:65	5 product lines	5	product line count, all-time	prose only; canon universe.product_lines	prose-only	no
 README.md:65	6 contracted retailers	6	contracted retailer count, all-time	prose only; canon universe.retailers	prose-only	no
 docs/cinderhaven-case-study.md:23	$1.8M clean	1800000	weekly AR clean, week 1 (Sep 2)	prose only (static case-study narrative; no data source)	prose-only	yes
