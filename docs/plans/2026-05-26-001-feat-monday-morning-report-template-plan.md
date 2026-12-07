@@ -290,8 +290,8 @@ Common mistake: [gotcha]
 The "common gotchas" are the credibility signal. Examples:
 - Cash position: "Shopify 'total sales' includes unfulfilled orders — use net
   payouts from the Shopify Payouts report, not the dashboard total"
-- Velocity: "Retail Link (Walmart) and Partner Portal (Target) report UPW on
-  different lag windows — compare within the same portal, not across"
+- Velocity: [example removed 2026-12-06: it named two retailer portals and stated
+  an unsourced lag claim. The shipped text is in `data/metrics.py`.]
 - Confirmed POs: "A PO from a distributor is not confirmed until you receive the
   EDI 850 — verbal commitments don't count"
 
@@ -358,14 +358,16 @@ Under 200 words. Steps:
 - Weekly table (12 rows): Week # | Date | Cash | POs | Velocity (UPW) | Action taken
 - Narrative callouts — the three significant weeks:
   - Week 1: establish baseline
-  - Week 6: velocity on top SKU at Walmart drops 15% week-over-week. Founder flags it.
-    Action: "Called Walmart category manager — asked for a planogram scan."
+  - Week 6: velocity on top SKU at the national mass retailer drops 15% week-over-week. Founder flags it.
+    Action: "Called the national mass retailer's category manager; asked for a planogram scan."
   - Week 8: root cause identified — planogram shift moved product from eye level to
     bottom shelf. Action: "Submitted reset request; scheduled store-check visit."
   - Week 9: partial recovery after reset
 - Closing paragraph: "Without the Monday pulse, this wouldn't have surfaced until
   the quarterly category review — 10 weeks too late. The reset cost $0. A lost
   shelf position at the national mass retailer would have cost $80K–$150K in annual velocity."
+  - Note (2026-12-06): the $80K to $150K estimate had no source and was removed from
+    the published case study (`docs/cinderhaven-case-study.md`).
 - Tone: Economist voice — declarative, specific numbers, no marketing language
 - Numbers should be internally consistent (velocity figures align with Cinderhaven's
   established profile from other pieces if those exist; otherwise fabricate plausibly)

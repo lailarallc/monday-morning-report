@@ -4,15 +4,15 @@
 
 ---
 
-Cinderhaven is a $25M specialty food brand distributed across natural, conventional grocery, and club channels. The founder — who still runs the Monday morning check herself — adopted a three-number pulse in late Q3. By week 12, she had caught one significant problem early and prevented a shelf-position loss that would have cost an estimated $80,000–$150,000 in annual velocity.
+Cinderhaven is a $25M specialty food brand distributed across natural, conventional grocery, and club channels. The founder, who still runs the Monday morning check herself, adopted a three-number pulse in late Q3. By week 12, she had caught one significant problem early: a shelf-position loss on her top SKU that cut its velocity by 19% before she fixed it.
 
 The three numbers she tracks (read against the template's top tier, $15M–$20M — Cinderhaven, at $25M, sits just above the template's stated $3M–$20M range and uses the top-tier metric set):
 
 | # | Metric | Why |
 |---|---|---|
 | 1 | Revenue vs plan by channel (MTD) | Catches channel mix drift before month close |
-| 2 | Cash conversion status (owed/disputed/expected) | Deductions don't show in AR aging until it's too late |
-| 3 | Growth pipeline — new retailer timeline + capacity | A slipped first-ship date almost always signals a deeper problem |
+| 2 | Cash conversion status (owed/disputed/expected) | Shows disputed deductions as their own line, apart from clean receivables |
+| 3 | Growth pipeline: new retailer timeline + capacity | Flags a slipped first-ship date the week it moves |
 
 ---
 
@@ -37,9 +37,9 @@ The three numbers she tracks (read against the template's top tier, $15M–$20M 
 
 ## The Week 6 Story
 
-On October 7, the Monday pulse showed Walmart velocity on Cinderhaven's top SKU down 15% week-over-week: 4.8 to 4.1 units per store per week. Nothing else explained it — revenue was fine, cash was clean, the growth pipeline was back on track after the slotting fee delay in week 5.
+On October 7, the Monday pulse showed velocity at the national mass retailer on Cinderhaven's top SKU down 15% week-over-week: 4.8 to 4.1 units per store per week. Nothing else explained it. Revenue was fine, cash was clean, and the growth pipeline was back on track after the slotting fee delay in week 5.
 
-The founder called the Walmart category manager that morning and asked for a planogram scan at the underperforming stores. The answer came back in week 8: a recent reset had shifted the SKU from eye level to bottom shelf at roughly a third of the division's stores.
+The founder called the national mass retailer's category manager that morning and asked for a planogram scan at the underperforming stores. The answer came back in week 8: a recent reset had shifted the SKU from eye level to bottom shelf at roughly a third of the division's stores.
 
 She submitted a reset request the same day and scheduled a store-check visit.
 
@@ -47,13 +47,13 @@ By week 9, velocity had started to recover. By week 12, it was back to baseline.
 
 ---
 
-## What This Cost, and What It Would Have Cost
+## What This Cost, and What Was at Stake
 
 The reset process took two weeks of lead time and one field visit. Total cost: a few hundred dollars in travel and roughly four hours of the founder's time.
 
-The quarterly category review would have surfaced this same problem — in early January, ten weeks later. By that point, Walmart's buyer would have seen the velocity decline in their own scorecard and likely initiated a conversation about the SKU's placement. At that stage, defending shelf position requires promotional spend and margin concession.
+Without the Monday pulse, Cinderhaven's next look at this number was its quarterly category review in early January, ten weeks later. By then the national mass retailer's buyer would have had ten more weeks of the decline in front of them before Cinderhaven raised it.
 
-A lost eye-level shelf position at a major retailer on a top-performing SKU is worth $80,000–$150,000 in annual velocity, depending on the division size. The Monday pulse didn't prevent the planogram shift. It made the shift visible early enough to fix it before it became a decision Cinderhaven didn't get to make.
+What was at stake, in Cinderhaven's own numbers: velocity on the top SKU fell from 4.8 to 3.9 units per store per week over weeks 5 to 8, a 19% drop (4.8 minus 3.9, divided by 4.8), and was back to 5.0 by week 12. This case study does not put a dollar value on that drop. The 12-week record carries no store count or unit price for the affected division, so no dollar figure can be derived from it. The Monday pulse didn't prevent the planogram shift. It made the shift visible early enough to fix it before it became a decision Cinderhaven didn't get to make.
 
 ---
 

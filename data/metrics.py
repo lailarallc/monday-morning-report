@@ -64,19 +64,18 @@ TIERS = {
                 "label": "Velocity Pulse",
                 "description": "Units sold per store per week — top 3 SKUs at your key retailer",
                 "unit": "units_per_store",
-                "source_system": "Retailer portal (Retail Link for Walmart, KeHE Connect, UNFI portal)",
+                "source_system": "Retailer portal (national mass retailer supplier portal, Distributor B and Distributor A portals)",
                 "source_detail": (
-                    "Walmart: Retail Link → Sales & Inventory → Item-Level Sales, "
+                    "National mass retailer: supplier portal item-level sales report, "
                     "filter by your item numbers, last 4 weeks, ÷ store count. "
-                    "Natural/specialty: KeHE Connect or UNFI Insights, weekly scan."
+                    "Natural/specialty: Distributor B or Distributor A portal, weekly scan."
                 ),
                 "watch_for": (
                     "A 10%+ drop in UPW week-over-week on a top SKU at a major retailer "
                     "is a shelf-health signal — investigate before the buyer does."
                 ),
                 "gotcha": (
-                    "Retail Link and KeHE report UPW on different lag windows "
-                    "(Walmart is near-real-time; KeHE lags ~2 weeks). "
+                    "Check each portal's reporting lag before you read a change. "
                     "Never compare UPW numbers across portals directly."
                 ),
             },
@@ -104,7 +103,7 @@ TIERS = {
                 ),
                 "gotcha": (
                     "Distributor invoices ≠ retail sell-through. "
-                    "You may be on plan with UNFI but the product is sitting in their warehouse. "
+                    "You may be on plan with Distributor A but the product is sitting in their warehouse. "
                     "Cross-check with your velocity numbers."
                 ),
             },
@@ -135,15 +134,22 @@ TIERS = {
                 "unit": "text",
                 "source_system": "Retailer portals + AR aging + 3PL reports",
                 "source_detail": (
-                    "OTIF: Retail Link (Walmart) → Supplier Performance → OTIF score. "
+                    "OTIF: national mass retailer supplier portal, OTIF scorecard. "
                     "Deductions: your AR aging for short-pays this week. "
-                    "Chargebacks: retailer deduction portal (Kroger vendor portal, "
-                    "Costco Vendor Hub) — log in weekly and screenshot new items."
+                    "Chargebacks: each retailer's deduction portal (conventional grocer, "
+                    "club retailer). Log in weekly and screenshot new items."
                 ),
+                # OTIF terms sourced 2026-12-06 from SPS Commerce, The Supply Chain Source:
+                #   https://www.spscommerce.com/community/articles/walmart-otif-metrics
+                #     (updated 2024-02-05: 90% prepaid on-time, 98% collect ready,
+                #      95% in-full per merchandise alignment, effective 2024)
+                #   https://www.spscommerce.com/community/articles/holding-3rd-parties-accountable-for-otif-fines
+                #     (updated 2024-05-03: fine is 3% of COGS of non-compliant cases)
                 "watch_for": (
-                    "Walmart fines 3% of COGS on non-compliant cases that miss its OTIF "
-                    "targets: 90% on-time (prepaid, by MABD) or 98% ready (collect), and "
-                    "95% in-full per category. "
+                    "The national mass retailer fines 3% of COGS on non-compliant cases "
+                    "that miss its OTIF targets: 90% on-time (prepaid, by MABD) or 98% "
+                    "ready (collect), and 95% in-full per category (source: SPS Commerce, "
+                    "2024; checked 2026-12-06). "
                     "A deduction spike (3+ new deductions in one week) often signals "
                     "a systemic issue — wrong UPC, wrong case pack, labeling error."
                 ),
