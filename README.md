@@ -67,7 +67,7 @@ Canonical Cinderhaven conformance — 50 SKUs across 5 product lines and 6 contr
 ## Client engagement use
 
 The demo template (`generate.py`) ships all three revenue tiers behind a chooser.
-For a **retainer deliverable**, client mode ships one tier — chosen in
+For a **recurring report**, client mode ships one tier — chosen in
 `engagement.yml` — branded for the client and optionally populated with their KPI
 values (see [INPUT-SPEC.md](INPUT-SPEC.md)):
 

@@ -1,7 +1,7 @@
-"""Client-mode CLI for monday-morning-report — the retainer-deliverable generator.
+"""Client-mode CLI for monday-morning-report — the recurring-report generator.
 
 The demo template (generate.py) ships all three revenue tiers behind a chooser —
-a site affordance. A retainer deliverable shouldn't ask the client to pick an
+a site affordance. A recurring report shouldn't ask the client to pick an
 audience: client mode ships ONE tier, chosen in engagement.yml, branded for the
 client, and (optionally) populated with the client's own KPI values.
 

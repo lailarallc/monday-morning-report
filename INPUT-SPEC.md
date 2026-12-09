@@ -1,6 +1,6 @@
 # INPUT-SPEC — monday-morning-report (client mode)
 
-The retainer-deliverable generator. Client mode ships **one** revenue tier
+The recurring-report generator. Client mode ships **one** revenue tier
 (chosen in `engagement.yml`), branded for the client, optionally populated with
 the client's KPI values. Derived from `data/metrics.py` (the tier/metric data the
 generator consumes), not the README.
