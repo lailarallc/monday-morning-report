@@ -24,7 +24,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent
 XLSX = ROOT / "output" / "monday-morning-report.xlsx"
 
-GOLDEN_SHA256 = "6e6b2cc5debb8f748fa505f21906fc942a956b82025b036e5cde9414dbb6dd1a"
+GOLDEN_SHA256 = "bf750a97fd4309438a6b096247f9e4cf628feb96dee30f2881d2a478abfb1174"
 
 # Heading cells that must render in Playfair Display (the brand serif).
 PLAYFAIR_HEADINGS = [("Setup", "A1"), ("This Week", "A1"), ("Where to Find These", "A1")]
@@ -86,3 +86,12 @@ def test_last_week_reads_history_value_columns_not_row_3(tmp_path, monkeypatch):
     committed = openpyxl.load_workbook(XLSX)["This Week"]
     assert [committed[f"C{r}"].value for r in (5, 8, 11)] == \
         [tw[f"C{r}"].value for r in (5, 8, 11)]
+
+
+def test_history_row3_keeps_blank_metrics_blank():
+    """Excel reads a bare reference to an empty cell as 0. History row 3 must
+    pass a blank This Week value through as "" so pasting it as values does
+    not store a 0 that becomes next week's Last Week."""
+    hist = openpyxl.load_workbook(XLSX)["History"]
+    for col, src in (("B", "B5"), ("D", "B8"), ("F", "B11")):
+        assert hist[f"{col}3"].value == f"=IF('This Week'!{src}=\"\",\"\",'This Week'!{src})"

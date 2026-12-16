@@ -305,14 +305,19 @@ def build_history_tab(wb):
 
     # Row 3: formula-linked to This Week (auto-shows current week's data)
     # This Week: B2=date, B5/B8/B11=metric values, E5/E8/E11=action notes
+    # A blank source stays blank: Excel evaluates a bare reference to an empty
+    # cell as 0, and a pasted 0 would become next week's "Last Week" value.
+    linked_cells = [
+        "B2",   # Date
+        "B5",   # Metric 1 value
+        "E5",   # Metric 1 action
+        "B8",   # Metric 2 value
+        "E8",   # Metric 2 action
+        "B11",  # Metric 3 value
+        "E11",  # Metric 3 action
+    ]
     linked_formulas = [
-        "='This Week'!B2",   # Date
-        "='This Week'!B5",   # Metric 1 value
-        "='This Week'!E5",   # Metric 1 action
-        "='This Week'!B8",   # Metric 2 value
-        "='This Week'!E8",   # Metric 2 action
-        "='This Week'!B11",  # Metric 3 value
-        "='This Week'!E11",  # Metric 3 action
+        f"=IF('This Week'!{ref}=\"\",\"\",'This Week'!{ref})" for ref in linked_cells
     ]
     for col_idx, formula in enumerate(linked_formulas, start=1):
         cell = ws.cell(row=3, column=col_idx)
