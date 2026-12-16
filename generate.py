@@ -190,8 +190,9 @@ def build_this_week_tab(wb):
     # Each metric occupies 2 rows: label+values row, then note row
     # Metric 1: rows 5-6, Metric 2: rows 8-9, Metric 3: rows 11-12
     metric_rows = [5, 8, 11]
-    # History col refs for "Last Week" — B/C/D = metric 1/2/3
-    history_value_cols = ["B", "C", "D"]
+    # History value columns for "Last Week" — B/D/F = metric 1/2/3
+    # (C/E/G hold the action notes)
+    history_value_cols = ["B", "D", "F"]
 
     for idx, start_row in enumerate(metric_rows):
         metric_num = idx + 1
@@ -215,9 +216,15 @@ def build_this_week_tab(wb):
         ws[f"B{val_row}"].number_format = '#,##0.00'
         ws[f"B{val_row}"].border = INPUT_BORDER
 
-        # Last Week — pulled from History row 3 (the formula-linked mirror of This Week)
+        # Last Week — the most recent number pasted into History rows 4–54.
+        # Row 3 mirrors This Week, so reading it would compare the week to
+        # itself. MATCH with a huge lookup value returns the position of the
+        # last numeric cell in the column (works in Excel and Google Sheets).
         hist_col = history_value_cols[idx]
-        ws[f"C{val_row}"] = f"=IFERROR(History!{hist_col}3,\"\")"
+        hist_range = f"History!${hist_col}$4:${hist_col}$54"
+        ws[f"C{val_row}"] = (
+            f'=IFERROR(INDEX({hist_range},MATCH(9.99E+307,{hist_range})),"")'
+        )
         ws[f"C{val_row}"].fill = PatternFill("solid", fgColor="F5F3EE")
         ws[f"C{val_row}"].font = Font(name="Source Sans 3", size=11, color="595959")
         ws[f"C{val_row}"].alignment = Alignment(horizontal="center", vertical="center")
