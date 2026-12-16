@@ -246,7 +246,7 @@ def build_this_week_tab(wb):
         ws[f"E{val_row}"].alignment = Alignment(vertical="center", indent=1)
 
         # Note row (single cell, no merge — column widths carry the visual span)
-        ws[f"A{note_row}"] = "← Suggested default — change this label on the Setup tab to track what matters most"
+        ws[f"A{note_row}"] = "← Suggested default — type over this label to track what matters most"
         ws[f"A{note_row}"].font = Font(name="Source Sans 3", size=9, italic=True, color="B3B3B3")
         ws[f"A{note_row}"].alignment = Alignment(horizontal="left", vertical="center")
         ws.row_dimensions[note_row].height = 16
@@ -368,7 +368,7 @@ def build_reference_tab(wb):
 
     ws["A2"] = (
         "For each default metric, this tab tells you exactly where to look and what to watch for. "
-        "If you've changed a metric label on the Setup tab, refer to that metric's own data source."
+        "If you've changed a metric label on the 'This Week' tab, refer to that metric's own data source."
     )
     ws["A2"].font = Font(name="Source Sans 3", size=10, italic=True, color="595959")
     ws["A2"].alignment = Alignment(wrap_text=True, horizontal="left", vertical="top")
