@@ -35,6 +35,25 @@ Each entry:
 
 ---
 
+### 2026-12-16 — "Last Week" is the last number pasted into the metric's own History value column
+- **Why:** The old formula read History row 3, which mirrors This Week, so Last Week always equalled This Week and the arrow never moved; metrics 2 and 3 also read the wrong columns. `INDEX(range, MATCH(9.99E+307, range))` returns the last numeric cell in History B/D/F rows 4-54 and works in Excel and Google Sheets without array formulas. Rejected: `LOOKUP(2,1/ISNUMBER(...))` (array evaluation differs in Sheets) and a helper "week number" column (changes the History layout users already paste into).
+- **Scope:** generate.py `build_this_week_tab`, `build_history_tab` row 3.
+- **Do not:** Point This Week C5, C8 or C11 at History row 3, or at History C/E/G (action notes). Do not change the History layout (value columns B/D/F, paste rows 4-54) without updating the Last Week ranges and `test_last_week_reads_history_value_columns_not_row_3`.
+
+### 2026-12-16 — History row 3 passes blank This Week cells through as blank
+- **Why:** Excel evaluates a bare reference to an empty cell as 0. After the paste-as-values ritual a skipped metric became a stored 0, which the Last Week lookup would read as last week's value. Code-review finding, fixed for all seven row-3 cells (date, three values, three notes), not only the one that surfaced it.
+- **Scope:** generate.py History row 3.
+- **Do not:** Write a History row 3 cell as a bare `='This Week'!X` reference; wrap it in `IF(...="","",...)`.
+
+### 2026-12-16 — Intentional content fixes regenerate the workbook and re-baseline the golden in the same commit
+- **Why:** Follows the 2026-09-24 and 2026-12-07 precedent. The golden's "STOP" applies to an unexplained SHA move; an intended change re-baselines with a cell-by-cell diff in the commit message so the owner can see exactly what moved. Merge stays the owner's call (local branch only).
+- **Scope:** output/monday-morning-report.xlsx, test_demo_golden.py GOLDEN_SHA256.
+- **Do not:** Re-baseline GOLDEN_SHA256 in a commit whose message lacks the cell diff against the previous golden.
+
+### 2026-12-16 — Safe defaults taken for the owner (batch run, no questions)
+- **Why:** These are owner-class or belong to another repo. Each was left unchanged and logged in HANDOFF "Needs you".
+- **Scope:** Unsourced "$300K–$600K annually" in Cash Conversion Status (dollar figure: not removed or changed); Cash Position AR/AP window (metric definition: unchanged pending founder validation); `.github/workflows/client-mode.yml` stale URLs/comment (copied file: not edited, re-copy from engagement-template).
+
 ## Data & Schema
 
 ### 2026-05-26 — Label starter defaults as working hypotheses; validate with founders before v2

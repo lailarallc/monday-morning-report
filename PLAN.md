@@ -50,6 +50,36 @@ Monday morning?
 
 ---
 
+## Improvement arc — 2026-12-16
+
+**Goal:** Improvement pass: make the trend arrows work, fix the Velocity Pulse arithmetic, make the label-edit instructions agree, stop blank KPI values counting as populated, correct the README.
+
+**Why this arc, why now:** Scheduled /improve batch (2026-12-16). The 2026-09-23 audit found a critical bug (Last Week always equalled This Week, so every arrow was flat) and four important issues; none had been fixed. No owner interview (batch run); open audit findings were treated as owner concerns.
+
+**Tasks:**
+- [x] Last Week (This Week C5/C8/C11) reads the last number pasted into the metric's own History value column (B/D/F, rows 4-54)
+- [x] History row 3 passes a blank This Week cell through as blank, not 0 (code-review finding)
+- [x] Velocity Pulse guidance divides 4-week units by 4 before store count
+- [x] Label-edit copy points to This Week everywhere (note rows, Where to Find intro)
+- [x] client_mode: blank/whitespace/NaN KPI values count as missing and warn
+- [x] README: tab descriptions; output xlsx is committed and golden-locked
+
+**Out of scope:**
+- Cash Position mixes 30-day AR with this-week AP (optimistic). Metric definition; belongs to founder validation in the main arc.
+- Cash Conversion "$300K–$600K annually" has no source. Dollar figure: owner call (see HANDOFF Needs you).
+- client-mode.yml stale (MsShawnP URLs, v0.2.1 comment vs v0.2.2 install). Copied file: re-copy from engagement-template.
+- Shared constant for the History layout (rows 4-54, B/D/F) and a computed-value test of the Last Week formula (needs a spreadsheet engine; none installed).
+- "UPW" acronym unexplained in metrics.py.
+
+**Definition of done:**
+- [x] Fresh and committed workbooks: C5/C8/C11 reference History!$B/$D/$F$4:$54, not row 3 (test_last_week_reads_history_value_columns_not_row_3)
+- [x] History B3/D3/F3 wrap IF(...="","",...) (test_history_row3_keeps_blank_metrics_blank)
+- [x] Blank KPI value -> populated 1 of 3 plus a warning (test_blank_kpi_value_counts_as_missing)
+- [x] Golden, client-mode, drift gate and engagement guard all pass
+- [ ] Owner opens the workbook in Excel and Google Sheets and sees an arrow move after pasting one History week
+
+---
+
 ## Arc history
 
 ### 2026-05-26 — Build v1 template generator and case study
@@ -73,3 +103,10 @@ check again.
 - **Checks run:** golden + client-mode tests 10/10 pass (pytest basetemp inside gitignored client-output/, then deleted); canonical drift gate clean; engagement guard clean. Manual security/code/data pass replaced /security-review, /ce:review, data-science-reviewer. No secrets found.
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (/improve batch 2026-12-16)
+- **What was reviewed:** code (generate.py, client_mode.py, data/metrics.py), tests, CI workflows, workflow files, README, git history (gitleaks), deep review via ce-code-review (7 reviewers) plus a manual security and data pass
+- **What was fixed:** trend arrows (Last Week read History row 3, a mirror of This Week, and wrong columns); History row 3 blank -> 0; Velocity Pulse ÷4; label-edit copy; client_mode blank KPI values; README. Workbook regenerated and golden re-baselined per commit, each with a cell diff in the commit message. Branch claude/improve-2026-12-16, not merged.
+- **Deferred:** Cash Position AR/AP window mismatch; unsourced $300K–$600K figure (owner); stale client-mode.yml (re-copy); History layout constant; computed-value formula test; UPW acronym
+- **Next review:** 2027-01-13
