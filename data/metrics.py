@@ -67,7 +67,8 @@ TIERS = {
                 "source_system": "Retailer portal (national mass retailer supplier portal, Distributor B and Distributor A portals)",
                 "source_detail": (
                     "National mass retailer: supplier portal item-level sales report, "
-                    "filter by your item numbers, last 4 weeks, ÷ store count. "
+                    "filter by your item numbers, last 4 weeks of units ÷ 4 weeks "
+                    "÷ store count. "
                     "Natural/specialty: Distributor B or Distributor A portal, weekly scan."
                 ),
                 "watch_for": (

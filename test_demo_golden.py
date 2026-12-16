@@ -24,7 +24,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent
 XLSX = ROOT / "output" / "monday-morning-report.xlsx"
 
-GOLDEN_SHA256 = "a7291a39602315c13f40bd97f54d25ac7bb1c29e2389ad581b2891a89bc17717"
+GOLDEN_SHA256 = "db7b424afe933df437eedd42975996ad9f3b57193175d532c58392a7a93a06eb"
 
 # Heading cells that must render in Playfair Display (the brand serif).
 PLAYFAIR_HEADINGS = [("Setup", "A1"), ("This Week", "A1"), ("Where to Find These", "A1")]
