@@ -20,9 +20,9 @@ Select your tier on the Setup tab. The template adapts. Every default is labelle
 
 | Tab | Purpose |
 |---|---|
-| Setup | Tier selector with visible affordance. Change your defaults here. |
-| This Week | Three input cells. Trend arrows auto-populate (↑ teal, ↓ red, → grey). |
-| History | 52 pre-created rows. Row 3 links to This Week. One year of signal. |
+| Setup | Tier selector with visible affordance. Previews the tier's three metrics. |
+| This Week | Three input cells. Type over a metric label to change it. Trend arrows compare against the last week pasted into History (↑ teal, ↓ red, → grey). |
+| History | 52 pre-created rows. Row 3 links to This Week; paste it as values into the next blank row each Monday. One year of signal. |
 | Where to Find These | Per-metric data source guide with gotchas. |
 
 Includes a Cinderhaven case study (12-week live example showing how tracking three metrics caught a shelf-position risk before it became a deauthorization) and a Google Sheets import guide.
@@ -57,7 +57,7 @@ docs/
   cinderhaven-case-study.md   12-week example walkthrough
   google-sheets-import.md     Google Sheets compatibility guide
 output/
-  monday-morning-report.xlsx  Generated template (gitignored, rebuild with generate.py)
+  monday-morning-report.xlsx  Generated template (committed; byte-locked by test_demo_golden.py)
 ```
 
 ## Data contract
