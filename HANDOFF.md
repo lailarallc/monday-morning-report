@@ -59,3 +59,34 @@ work.
 **Next:** Share template with 3–5 specialty food founders. Collect feedback on whether the three default metrics per tier match what they actually track Monday morning. Once feedback in: update `data/metrics.py`, regenerate xlsx, final polish pass.
 
 ---
+
+## 2026-12-16 — /improve batch pass
+
+**Branch / worktree:** `claude/improve-2026-12-16` at `C:\Users\mssha\projects\published\monday-morning-report-improve-2026-12-16`. Local commits only; not pushed or merged.
+
+**Did:** Fixed the trend arrows (Last Week read History row 3, which mirrors This Week, and the wrong columns); History row 3 no longer turns a blank into 0; Velocity Pulse guidance divides by 4 weeks; label-edit copy points to This Week; client mode treats blank KPI values as missing; README corrected. Workbook regenerated and golden re-baselined in each content commit (cell diffs in the messages). ce-code-review: 0 primary findings, 5 at anchor 50; the one real one (blank -> 0) was fixed. Tests: golden 4 -> 6 passed, client-mode 6 -> 7 passed; drift gate and engagement guard clean. gitleaks: no leaks in 50 commits or the tree.
+
+**Needs you:**
+1. Review and merge `claude/improve-2026-12-16`. It re-baselines the demo golden four times; each commit lists the exact cells changed. If the site hosts a copy of the xlsx for download, refresh it after merge.
+2. Open the regenerated workbook in Excel and in Google Sheets: enter values, paste row 3 into History row 4, change the values, and check the arrows move. No spreadsheet engine is installed here, so the formula was not evaluated.
+3. `data/metrics.py` Cash Conversion Status says "unmanaged deductions can cost $300K–$600K annually" with no source. Source it or remove it (dollar figure; your call).
+4. `.github/workflows/client-mode.yml` is stale: comments say v0.2.1 but it installs v0.2.2, and its URLs point at MsShawnP. Re-copy from engagement-template (`ci/client-mode.yml` on its `claude/improve-2026-12-16` branch).
+5. Cash Position adds AR due in 30 days but subtracts only AP due this week, so it reads high. Recommend matching windows (both 30 days) when the founder-validation pass updates the defaults.
+
+**Next:** After merge, founder validation remains the main arc (PLAN.md). Next /improve: 2027-01-13.
+
+**Others' work found:** worktree `monday-morning-report-pa-fixes` on branch `fix/pnl-margin-label-and-case-study`; branches `client-mode-2026-08`, `u19-bootstrap`. Left alone.
+
+---
+
+## 2026-12-18 11:35
+
+**What changed:** Trend arrows fixed: Last Week reads the last number pasted into History.
+
+**Why:** Old arrows compared the week to itself or read the wrong column. Owner approved 2026-12-18 (NEEDS-YOU #140).
+
+**State:** Checked in Excel on a copy: up, down and flat all correct. Google Sheets not tested. The website download still has the old workbook.
+
+**Next:** HOLD: swap the lailara-website download only when the owner says so (that site is being upgraded).
+
+---

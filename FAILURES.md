@@ -56,3 +56,29 @@ quarto" or "scope, scrollytelling, decoration"]
 **Status:** Resolved
 
 **Tags:** windows, encoding, cp1252, unicode, print, generate.py
+
+### 2026-12-16 — `sed -i` stripped CRLF line endings from test_demo_golden.py
+
+**Attempted:** Re-baselined GOLDEN_SHA256 with `sed -i` in Git Bash.
+
+**Why it didn't work:** Git Bash `sed -i` rewrote the CRLF file with LF endings, turning a one-line change into a whole-file diff. Caught by `file` before commit.
+
+**What we tried instead:** Byte-level replace in Python that normalises to LF and writes CRLF back. Check `file <path>` after any scripted edit.
+
+**Status:** Resolved
+
+**Tags:** windows, crlf, line-endings, sed, golden
+
+---
+
+### 2026-12-16 — Trend-arrow formula could not be evaluated locally
+
+**Attempted:** Verifying the new Last Week formula computes the right value.
+
+**Why it didn't work:** No spreadsheet engine (Excel CLI, LibreOffice, `formulas` package) on this machine, and installing one was out of scope. Tests check formula strings only.
+
+**What we tried instead:** Logged as a manual check for the owner (HANDOFF 2026-12-16, Needs you #2).
+
+**Status:** Open
+
+**Tags:** excel, formula, verification, trend-arrows

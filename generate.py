@@ -190,8 +190,9 @@ def build_this_week_tab(wb):
     # Each metric occupies 2 rows: label+values row, then note row
     # Metric 1: rows 5-6, Metric 2: rows 8-9, Metric 3: rows 11-12
     metric_rows = [5, 8, 11]
-    # History col refs for "Last Week" — B/C/D = metric 1/2/3
-    history_value_cols = ["B", "C", "D"]
+    # History value columns for "Last Week" — B/D/F = metric 1/2/3
+    # (C/E/G hold the action notes)
+    history_value_cols = ["B", "D", "F"]
 
     for idx, start_row in enumerate(metric_rows):
         metric_num = idx + 1
@@ -215,9 +216,15 @@ def build_this_week_tab(wb):
         ws[f"B{val_row}"].number_format = '#,##0.00'
         ws[f"B{val_row}"].border = INPUT_BORDER
 
-        # Last Week — pulled from History row 3 (the formula-linked mirror of This Week)
+        # Last Week — the most recent number pasted into History rows 4–54.
+        # Row 3 mirrors This Week, so reading it would compare the week to
+        # itself. MATCH with a huge lookup value returns the position of the
+        # last numeric cell in the column (works in Excel and Google Sheets).
         hist_col = history_value_cols[idx]
-        ws[f"C{val_row}"] = f"=IFERROR(History!{hist_col}3,\"\")"
+        hist_range = f"History!${hist_col}$4:${hist_col}$54"
+        ws[f"C{val_row}"] = (
+            f'=IFERROR(INDEX({hist_range},MATCH(9.99E+307,{hist_range})),"")'
+        )
         ws[f"C{val_row}"].fill = PatternFill("solid", fgColor="F5F3EE")
         ws[f"C{val_row}"].font = Font(name="Source Sans 3", size=11, color="595959")
         ws[f"C{val_row}"].alignment = Alignment(horizontal="center", vertical="center")
@@ -239,7 +246,7 @@ def build_this_week_tab(wb):
         ws[f"E{val_row}"].alignment = Alignment(vertical="center", indent=1)
 
         # Note row (single cell, no merge — column widths carry the visual span)
-        ws[f"A{note_row}"] = "← Suggested default — change this label on the Setup tab to track what matters most"
+        ws[f"A{note_row}"] = "← Suggested default — type over this label to track what matters most"
         ws[f"A{note_row}"].font = Font(name="Source Sans 3", size=9, italic=True, color="B3B3B3")
         ws[f"A{note_row}"].alignment = Alignment(horizontal="left", vertical="center")
         ws.row_dimensions[note_row].height = 16
@@ -298,14 +305,19 @@ def build_history_tab(wb):
 
     # Row 3: formula-linked to This Week (auto-shows current week's data)
     # This Week: B2=date, B5/B8/B11=metric values, E5/E8/E11=action notes
+    # A blank source stays blank: Excel evaluates a bare reference to an empty
+    # cell as 0, and a pasted 0 would become next week's "Last Week" value.
+    linked_cells = [
+        "B2",   # Date
+        "B5",   # Metric 1 value
+        "E5",   # Metric 1 action
+        "B8",   # Metric 2 value
+        "E8",   # Metric 2 action
+        "B11",  # Metric 3 value
+        "E11",  # Metric 3 action
+    ]
     linked_formulas = [
-        "='This Week'!B2",   # Date
-        "='This Week'!B5",   # Metric 1 value
-        "='This Week'!E5",   # Metric 1 action
-        "='This Week'!B8",   # Metric 2 value
-        "='This Week'!E8",   # Metric 2 action
-        "='This Week'!B11",  # Metric 3 value
-        "='This Week'!E11",  # Metric 3 action
+        f"=IF('This Week'!{ref}=\"\",\"\",'This Week'!{ref})" for ref in linked_cells
     ]
     for col_idx, formula in enumerate(linked_formulas, start=1):
         cell = ws.cell(row=3, column=col_idx)
@@ -361,7 +373,7 @@ def build_reference_tab(wb):
 
     ws["A2"] = (
         "For each default metric, this tab tells you exactly where to look and what to watch for. "
-        "If you've changed a metric label on the Setup tab, refer to that metric's own data source."
+        "If you've changed a metric label on the 'This Week' tab, refer to that metric's own data source."
     )
     ws["A2"].font = Font(name="Source Sans 3", size=10, italic=True, color="595959")
     ws["A2"].alignment = Alignment(wrap_text=True, horizontal="left", vertical="top")

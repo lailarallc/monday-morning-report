@@ -132,3 +132,18 @@ def test_provenance_sheet(tmp_path):
     assert "Meridian Farms" in text
     assert "Config hash" in text
     assert "monday-morning-report" in text
+
+
+def test_blank_kpi_value_counts_as_missing(tmp_path):
+    """A KPI row with a blank value must not count as populated: it should be
+    left blank in the workbook AND trigger the missing-metric warning."""
+    cfg = _cfg(tmp_path, _CONFIG)
+    kpis = _kpi_file(tmp_path, [[LABELS[0], "1,250,000"], [LABELS[1], ""], [LABELS[2], "   "]])
+    result = client_mode.run(cfg, kpis, str(tmp_path / "out"))
+    assert result["status"] == "ok"
+    assert result["populated"] == 1
+    assert result["n_warnings"] >= 1
+    ws = openpyxl.load_workbook(result["workbook"])["This Week"]
+    assert ws["B5"].value == "1,250,000"
+    assert ws["B6"].value in (None, "")
+    assert ws["B7"].value in (None, "")

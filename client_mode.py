@@ -52,15 +52,25 @@ def _norm(s: str) -> str:
 
 
 def _load_kpis(read) -> dict[str, str]:
-    """Map metric label -> value from a client KPI table (metric,value columns)."""
+    """Map metric label -> value from a client KPI table (metric,value columns).
+
+    A row with a blank value is skipped, so the metric counts as missing (and
+    is warned about) instead of as populated with an empty string.
+    """
     cols = {c.lower(): c for c in read.columns}
     metric_c = cols.get("metric") or cols.get("metric_label") or cols.get("label") or read.columns[0]
     value_c = cols.get("value") or (read.columns[1] if len(read.columns) > 1 else None)
     out = {}
     for _, row in read.frame.iterrows():
         m = _norm(row[metric_c])
-        if m and value_c is not None:
-            out[m] = str(row[value_c]).strip()
+        if not m or value_c is None:
+            continue
+        raw = row[value_c]
+        if raw is None or raw != raw:  # None or NaN
+            continue
+        value = str(raw).strip()
+        if value:
+            out[m] = value
     return out
 
 
