@@ -78,3 +78,15 @@ work.
 **Others' work found:** worktree `monday-morning-report-pa-fixes` on branch `fix/pnl-margin-label-and-case-study`; branches `client-mode-2026-08`, `u19-bootstrap`. Left alone.
 
 ---
+
+## 2026-12-18 11:35
+
+**What changed:** Trend arrows fixed: Last Week reads the last number pasted into History.
+
+**Why:** Old arrows compared the week to itself or read the wrong column. Owner approved 2026-12-18 (NEEDS-YOU #140).
+
+**State:** Checked in Excel on a copy: up, down and flat all correct. Google Sheets not tested. The website download still has the old workbook.
+
+**Next:** HOLD: swap the lailara-website download only when the owner says so (that site is being upgraded).
+
+---
