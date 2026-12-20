@@ -90,3 +90,15 @@ work.
 **Next:** HOLD: swap the lailara-website download only when the owner says so (that site is being upgraded).
 
 ---
+
+## 2026-12-20 14:56
+
+**What changed:** Cash Position counts 30 days of bills, and the unsourced $300K-$600K range is gone (PR #7).
+
+**Why:** Cash added 30 days of receivables but took off one week of bills. The range never had a source. Owner approved it as rulings item 2 (#140).
+
+**State:** Two workbook cells changed, golden re-baselined, CI green. The live download matches the repo by hash.
+
+**Next:** Check the AR source step: QuickBooks aging buckets count days past due, not days until due.
+
+---
