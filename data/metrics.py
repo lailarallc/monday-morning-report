@@ -23,13 +23,13 @@ TIERS = {
         "metrics": [
             {
                 "label": "Cash Position",
-                "description": "Bank balance + AR due within 30 days − AP due this week",
+                "description": "Bank balance + AR due within 30 days − AP due within 30 days",
                 "unit": "currency",
                 "source_system": "Bank portal + QuickBooks / Xero AR aging",
                 "source_detail": (
                     "Bank: dashboard balance. "
                     "AR: Accounts Receivable Aging Summary, filter 0–30 days. "
-                    "AP: Accounts Payable Aging Summary, filter current week."
+                    "AP: Unpaid Bills report, total of bills due in the next 30 days."
                 ),
                 "watch_for": (
                     "If cash position drops below 6 weeks of operating expenses, "
@@ -202,8 +202,7 @@ TIERS = {
                 ),
                 "watch_for": (
                     "If disputed AR is growing as a percentage of total AR, your "
-                    "deduction management process isn't keeping up. "
-                    "At $15M+, unmanaged deductions can cost $300K–$600K annually."
+                    "deduction management process isn't keeping up."
                 ),
                 "gotcha": (
                     "Do not net deductions against revenue in your weekly pulse — "
