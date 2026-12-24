@@ -27,8 +27,10 @@ FAILURES.md as relevant.
 
 ## Voice and standards
 
-- Economist style: sober, declarative, data-forward. Written output
-  tells the truth as the data presents it.
+- Voice v3: read lailara-blog-engine\docs\voice-guide.md and its
+  specimens before writing any copy a visitor can see. A working
+  consultant showing a peer her work and inviting them to check it.
+  Clear, direct, warm. Never sarcastic, never stuffy.
 - Audience is specialty food founders — operationally literate, not
   finance experts. Plain English, no jargon, no acronyms without
   explanation.
